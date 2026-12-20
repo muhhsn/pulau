@@ -1,0 +1,24 @@
+[package]
+name = "pulau"
+version = "0.1.0"
+edition = "2021"
+description = "Dynamic-island style overlay for KDE Plasma (Wayland), written in Rust"
+license = "GPL-3.0-or-later"
+repository = "https://github.com/muhhsn/pulau"
+readme = "README.md"
+keywords = ["kde", "wayland", "gtk4", "overlay"]
+
+[features]
+default = ["layer-shell"]
+layer-shell = ["dep:gtk4-layer-shell"]
+
+[dependencies]
+anyhow = "1.0.105"
+ashpd = { version = "0.14.3", default-features = false, features = ["tokio", "global_shortcuts"] }
+async-channel = "2.5.0"
+serde_json = "1"
+futures-util = "0.3.34"
+gtk4 = "0.11.5"
+gtk4-layer-shell = { version = "0.9", optional = true }
+tokio = { version = "1.54.2", features = ["rt-multi-thread", "time", "macros", "process", "fs"] }
+zbus = "6.6.0"
